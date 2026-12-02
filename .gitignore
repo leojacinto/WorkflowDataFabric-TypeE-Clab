@@ -1,0 +1,59 @@
+.DS_Store
+*.tsbuildinfo
+node_modules/
+dist/
+dist-metadata/
+target/
+.now/
+.claude/skills/
+.agents/skills
+.agents/cache/
+.env
+*.local
+pages/.widget-sandbox/
+pages/.widget-sandbox-bare/
+
+.jest_cache
+
+# Internal debugging notes / screenshots — not for the public repo
+aiux_ba.md
+/chat-panel.png
+/chat-panel2.png
+/current-state.png
+/framed-studio.png
+/iframe-after-conversations-click.png
+/iframe-after-wait.png
+/real-tab-chat.png
+/referrer-test.png
+/studio-new-tab.png
+# Local-only: soundtrack (copyrighted), snapshots and backups, browser tool output
+*.mp3
+24-Oct-WDF-Type-E/
+backup/
+.playwright-mcp/
+devin_walkthrough_wdf/
+ba_instructions/
+OPEN_ITEMS.md
+IMPROVEMENTS.md
+DECISIONS.md
+STATUS.md
+
+# Instance export snapshot (1,928 XML records, 43 MB), not used by the build
+metadata/
+# Local-only annotation GIFs
+assets/
+public/wdf/
+lab-guide/assets/sc_zcc_ba_clone_result.png
+lab-guide/assets/sc_zcc_ba_df_table_result.png
+
+# SharePoint connector certificate (secret)
+ms-spo-connector-cert.jks
+src/plugin-xmls/
+
+# Local only: build logs, internal change notes, instance-named guide file, generated image chunks
+build*.log
+build-final.*
+CLAB_CHANGES.md
+lab-guide/lef-*
+src/client/content/images/
+now.config.json.repo
