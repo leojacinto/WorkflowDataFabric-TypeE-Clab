@@ -6,10 +6,6 @@ AiAgent({
     description: 'Reviews new expense events and opens a Finance Case when a cost center goes over budget.',
     agentRole: 'You are a finance analyst specializing in cost center budget variance review.',
     recordType: 'custom',
-    securityAcl: {
-        $id: Now.ID['forecast_variance_agent_acl'],
-        type: 'Any authenticated user',
-    },
     processingMessage: 'Reviewing the expense event and cost center budget...',
     postProcessingMessage: 'Expense event review complete.',
     versionDetails: [
@@ -48,21 +44,21 @@ Step 6: Present Results.
     tools: [
         {
             description:
-                'Runs the Extract Cost Center subflow with an expense event ID and returns the cost center and vendor for that event.',
-            name: 'Extract Cost Center',
-            executionMode: 'autopilot',
-            maxAutoExecutions: 10,
-            postMessage: 'Cost center extracted.',
-            preMessage: 'Extracting the cost center for the event...',
-        },
-        {
-            description:
                 'Runs the Budget Variance Analysis subflow with a cost center and event ID and opens a Finance Case when the cost center is over budget.',
             name: 'Budget Variance Analysis',
             executionMode: 'autopilot',
             maxAutoExecutions: 10,
             postMessage: 'Budget variance analysis complete.',
             preMessage: 'Running budget variance analysis...',
+        },
+        {
+            description:
+                'Runs the Extract Cost Center subflow with an expense event ID and returns the cost center and vendor for that event.',
+            name: 'Extract Cost Center',
+            executionMode: 'autopilot',
+            maxAutoExecutions: 10,
+            postMessage: 'Cost center extracted.',
+            preMessage: 'Extracting the cost center for the event...',
         },
         {
             description:
@@ -132,5 +128,14 @@ Step 6: Present Results.
             preMessage: 'Searching cost center summary...',
         },
     ],
+    securityAcl: {
+        $id: Now.ID['52d4aa917b294fd89076e60107ce5048'],
+        type: 'Specific role',
+        roles: ['admin'],
+    },
+    dataAccess: {
+        description: 'Admin role for data access',
+        roleMap: ['admin'],
+    },
     triggerConfig: [],
 })

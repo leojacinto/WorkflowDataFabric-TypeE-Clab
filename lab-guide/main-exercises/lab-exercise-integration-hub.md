@@ -28,11 +28,7 @@ The tables and their data are already in the app. You build the logic on top of 
 
 **Preparation**
 
-<table><thead><tr><th width="83">Step</th><th width="106">Who</th><th>Description</th></tr></thead><tbody><tr><td><a href="lab-exercise-integration-hub.md#preparation-platform-configuration">2</a></td><td>Student</td><td><strong>Platform Configuration:</strong> Set the AI model provider, the scope and the <code>sn_aia.admin</code> role.</td></tr><tr><td><a href="lab-exercise-integration-hub.md#preparation-initial-checks">3</a></td><td>Student</td><td><strong>Initial Check:</strong> Verify the ServiceNow Otto panel is accessible.</td></tr></tbody></table>
-
-**Build with Build Agent**
-
-<table><thead><tr><th width="83">Step</th><th width="106">Who</th><th>Description</th></tr></thead><tbody><tr><td><a href="lab-exercise-integration-hub.md#hands-on-expense-event-integration">4</a></td><td>Student</td><td><strong>Expense Event Integration:</strong> Build Agent creates the "Get Expense Event" alias, action and subflow, and tests them.</td></tr><tr><td><a href="lab-exercise-integration-hub.md#hands-on-budget-check-subflows">5</a></td><td>Student</td><td><strong>Budget Check Subflows:</strong> Build Agent creates the "Extract Cost Center" and "Budget Variance Analysis" subflows, and tests them.</td></tr><tr><td><a href="lab-exercise-integration-hub.md#hands-on-forecast-variance-ai-agent">6</a></td><td>Student</td><td><strong>AI Agent:</strong> Build Agent creates the "Forecast Variance" agent with your initials after the name, its four tools and its trigger.</td></tr></tbody></table>
+<table><thead><tr><th width="83">Step</th><th width="106">Who</th><th>Description</th></tr></thead><tbody><tr><td><a href="lab-exercise-integration-hub.md#preparation-platform-configuration">2</a></td><td>Student</td><td><strong>Platform Configuration:</strong> Set the AI model provider, the scope and the <code>sn_aia.admin</code> role.</td></tr><tr><td><a href="lab-exercise-integration-hub.md#preparation-initial-checks">3</a></td><td>Student</td><td><strong>Initial Check:</strong> Verify the Now Assist panel is accessible.</td></tr></tbody></table>
 
 **AI Agent and Finance Operations Workspace**
 
@@ -115,7 +111,7 @@ Ensure the **AI model provider** is **Azure OpenAI** to so you have an experienc
 
 1.  Navigate to **All** > <mark style="color:green;">**a.)**</mark> type **AI Admin Hub** > <mark style="color:green;">**b.)**</mark> click on **Settings**.
 
-    <figure><img src="../.gitbook/assets/sc_ihub_ai_admin_hub_nav.png" alt="" width="337"><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/image.png" alt="" width="337"><figcaption></figcaption></figure>
 2.  Go to <mark style="color:green;">**a.)**</mark> Manage AI models > Manage model providers then <mark style="color:green;">**b.)**</mark> click the **Model providers** tab (takes \~2 minutes to load) and <mark style="color:green;">**c.)**</mark> check whether the **Default model provider** column is <mark style="color:red;">**NOT**</mark> **Azure OpenAI** (e.g. **AWS Claude** or **Now LLM Service**). If it is NOT Azure OpenAI, click <mark style="color:green;">**d.)**</mark> **Edit model provider** (top right); else, skip to section **Preparation: Platform Configuration**. When you click **Edit model provider**, the screen will refresh and change its layout.
 
     <figure><img src="../.gitbook/assets/image (1).png" alt=""><figcaption></figcaption></figure>
@@ -133,7 +129,7 @@ Ensure the **AI model provider** is **Azure OpenAI** to so you have an experienc
 
 These are required preparation steps in platform level. These are cross configurations that affect instance behaviour (across applications).
 
-1. As **admin** user, this preparation section includes setting up of the scope, authorisation and AI Admin Hub configurations.
+1. As **admin** user, this preparation section includes setting up of the scope, authorisation and Now Assist configurations.
 2.  Ensure you are in the correct scope. Click on the <mark style="color:green;">**a.)**</mark> **scope** (globe icon) and <mark style="color:green;">**b.)**</mark> **Forecast Variance**.
 
     <figure><img src="../.gitbook/assets/sc_fund_exercise_scope.png" alt=""><figcaption></figcaption></figure>
@@ -143,7 +139,7 @@ These are required preparation steps in platform level. These are cross configur
 4.  Search for <mark style="color:green;">**a.)**</mark> **System Administrator** then hit **Return/Enter ↵** > <mark style="color:green;">**b.)**</mark> click on **admin**.
 
     <figure><img src="../.gitbook/assets/sc_common_search_admin_user.png" alt=""><figcaption></figcaption></figure>
-5.  In the **Roles** tab, click **Edit**.
+5.  In the **Roles** tab, click **Edit...** (on this build the button reads **Edit...**). If a **Say hello to ServiceNow Otto** dialog appears on first load, click **Got it**.
 
     <figure><img src="../.gitbook/assets/sc_common_roles_tab_edit.png" alt=""><figcaption></figcaption></figure>
 6.  Search for <mark style="color:green;">**a.)**</mark> **sn\_aia.admin** > <mark style="color:green;">**b.)**</mark> click on **sn\_aia.admin** > <mark style="color:green;">**c.)**</mark> click on **>** to move the role to the right panel > then <mark style="color:green;">**d.)**</mark> click **Save**. You will notice that there are also roles for integration and viewer purposes which can be assigned for users who will need less privileges.
@@ -156,125 +152,43 @@ These are required preparation steps in platform level. These are cross configur
 
     <figure><img src="../.gitbook/assets/sc_common_logout.png" alt="" width="254"><figcaption></figcaption></figure>
 
+#### Preparation: Allow the AI agent to call the subflows (Invoked from AI ACLs)
+
+<mark style="color:red;">**IMPORTANT for lab.service-now.com instances (Brazil and later).**</mark> These builds deny an AI agent access to any subflow tool unless an **Invoked from AI** access control exists for that subflow. Without it the agent test stops at **Access verification** with **Access denied** on the tool and the answer **You don't have the required access to complete this request**. The Forecast Variance subflows do not ship with these ACLs, so create the two below once per instance. The two Search tools and the agent itself need nothing.
+
+1. As **admin**, open the user menu (your avatar, top right) > **Elevate role** > tick **security\_admin** > **Update**. The ACL form is read-only without this.
+2. Go to **All** > type **Access Controls** (`sys_security_acl_list.do`) > click **New**.
+3. Set **Type** to **flow**. **Operation** fills in as **invoke\_from\_ai**. **Decision Type** stays **Allow If**. **Application** reads **Forecast Variance**.
+4. In **Name**, enter the scope-qualified internal name of the subflow. Use the table below. The internal name is not the display name, and the form accepts any text, so a wrong name saves without an error and the tool stays denied.
+
+   | Agent tool | Subflow | Name to enter |
+   |---|---|---|
+   | Budget Variance Analysis | Budget Variance Analysis | `x_snc_forecast_v_0.budget_variance_analysis` |
+   | Extract Cost Center | Extract Cost Center | `x_snc_forecast_v_0.cost_center_history` |
+
+   To check an internal name: All > **Flows** list, filter on **Internal name**.
+5. Click **Submit**. The role cannot be added on the new-record form, so open the ACL again.
+6. In **Requires role**, double-click **Insert a new row...**, type **admin**, pick **admin** from the list, click the green tick, then click **Update** on the ACL. Check that the role shows in the list.
+7. Repeat steps 2 to 6 for the second subflow.
+
+You will test the result in **Walkthrough: Agent Runtime**: every tool should show **Completed** in the AI agent decision logs.
+
 #### Preparation: Initial Checks
 
 Verify the Now Assist panel is accessible.
 
-1.  If you have set up the ServiceNow Otto panel correctly, you should see the **ServiceNow Otto** icon (a sparkle) on the top right.
+1.  If you have set up the Now Assist Panel correctly, you should see the Otto/sparkle icon on the top right.
 
-    <figure><img src="../.gitbook/assets/sc_ihub_otto_panel.png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/sc_ihub_now_assist_panel.png" alt=""><figcaption></figcaption></figure>
 
-### Build with Build Agent
+2. If the Otto/sparkle icon is missing, or the **Testing** tab of AI Agent Studio shows a banner about the assistant, two instance settings are off on lab.service-now.com builds. Turn them on once:
+   - **All** > **AI Admin Hub** > **ServiceNow Otto panel** > **Turn on**.
+   - **All** > **Assistant Designer** > **ServiceNow Otto panel - Platform (default)** > **Activate** (the Testing banner links to it).
+3. To test the agent directly, go to AI Agent Studio > **Testing** > **Manual Test** > **AI agent or workflow**, pick **Forecast Variance Integration Hub Trigger** and send **Help me process EXP-2025-IT-002-1007-01**. The decision log lists **Access verification** and then each tool, all showing **Completed** once the **Invoked from AI** ACLs from the platform preparation exist.
 
-> **Using Build Agent:** go to ServiceNow Studio, open the **Forecast Variance** app, click **Build Agent** (diamond icon) > **New conversation**, then paste the prompt. Build Agent shows each script before running it; click **Approve**. If it asks you a question, answer it in the chat. If you see a 401 error, reload the page and send the prompt again. Start a new conversation for each prompt.
+### Build the Integration Hub objects
 
-<figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_zcc_ba_new_conversation.png" alt="" width="420"><figcaption></figcaption></figure>
-
-#### Hands-on: Expense Event Integration
-
-Build Agent creates the connection to the expense API, the **Action** that reads it, and the **Subflow** that runs the action.
-
-1.  Paste this prompt and send it.
-
-    ```
-    In the Forecast Variance app:
-    1. Create a connection and credential alias named "Get Expense Event", with an HTTP
-    connection to https://wdflab.servicenow.workers.dev.
-    2. Create a Flow Designer action named "Get Expense Event" that sends GET
-    /api/expense-events through that alias. For each returned event whose Event ID isn't
-    already in the Expense Transaction Event table, the action itself creates an Expense
-    Transaction Event record, copying each field with the same name and setting Owner to the
-    user running it. amount_usd arrives as text with commas, so remove them.
-    3. Create a subflow named "Get Expense Event" that only runs that action, as the user who
-    starts it.
-    Then build and install the app, and test it by running the subflow once.
-    ```
-2.  Click **Approve** each time Build Agent asks. When it finishes, you should see the **Get Expense Event** alias, action and subflow installed, and the test adding the event **EXP-2025-IT-002-1007-01** to the Expense Transaction Event table. The first run of the action grants itself about ten cross-scope privileges (for example for REST messages, connection aliases and Finance Case); this is expected for a scoped app and needs no action from you.
-
-    <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_ihub_ba_result_1.png" alt="" width="420"><figcaption></figcaption></figure>
-
-#### Hands-on: Budget Check Subflows
-
-Build Agent creates the two subflows the agent uses as tools, plus the **Compute Budget Totals** action that does the budget math. **Budget Variance Analysis** is the deterministic part: it adds the new expense to the cost center's 2025 actual spend and creates a Finance Case when the total is over budget.
-
-1.  In a new conversation, paste this prompt and send it.
-
-    ```
-    In the Forecast Variance app:
-    1. Create a subflow named "Extract Cost Center" with input Event ID (string). It looks up
-    the Expense Transaction Event record with that Event ID and outputs its Cost Center and
-    Vendor.
-    2. Create a Flow Designer action named "Compute Budget Totals" with inputs Cost Center
-    and Event ID (strings). Its script step looks up the Expense Transaction Event with that
-    Event ID, totals Monthly Budget and Actual Spend for that cost center in Cost Center
-    Budget History for fiscal year 2025 (add the records up one by one, because
-    GlideAggregate SUM is wrong on these currency fields), and adds the event's amount_usd
-    to the actual. It outputs Over Budget, the new actual, the short description "<cost
-    center> is exceeding budget" and the cost center's Owner, declared as a String output
-    that holds the owner's sys_id (not a reference field). Keep this code in the action,
-    because a subflow's own scripts can't read the subflow's inputs.
-    3. Create a subflow named "Budget Variance Analysis" with inputs Cost Center and Event ID
-    (strings). It runs Compute Budget Totals. If Over Budget is true, it creates a Finance
-    Case (sn_spend_sdc_service_request) with that short description, assigned to the Owner,
-    and outputs "<case number> - <short description>". Otherwise it outputs "Cost center is
-    compliant with budget." Also output the new actual as Sum.
-    Then build and install the app. To test, run Extract Cost Center with event ID
-    EXP-2025-IT-002-1007-01, then run Budget Variance Analysis with cost center PROD-DE-2
-    and that event ID, so no Finance Case is created.
-    ```
-2.  Click **Approve** each time Build Agent asks. You should see **Extract Cost Center** return **CC_IT_001** and **Amazon Web Services**, and **Budget Variance Analysis** return **Cost center is compliant with budget.** with a Sum of **109200.75** for PROD-DE-2.
-
-    <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_ihub_ba_result_2.png" alt="" width="420"><figcaption></figcaption></figure>
-
-#### Hands-on: Forecast Variance AI Agent
-
-Build Agent creates the **AI agent**, its tools and the trigger that starts it when a new expense event arrives.
-
-Before you start, click the globe icon and check that the application scope shows **Forecast Variance**. If it shows another application, switch it to **Forecast Variance**.
-
-1.  In a new conversation, paste this prompt, replace **\<your initials>** with your initials (for example **LF**) and send it.
-
-    ```
-    In the Forecast Variance app, create an AI agent named "Forecast Variance <your initials>"
-    that reviews new expense events and opens a Finance Case when a cost center goes over
-    budget. Its tools run without asking:
-    - the "Extract Cost Center" subflow
-    - the "Budget Variance Analysis" subflow
-    - "Search for Cost Center History": a Script tool (not a Record Operation tool) that looks up up to 12 Cost Center Budget History
-    records by cost center, ordered by fiscal month, and returns fiscal month, monthly
-    budget, actual spend and status
-    - "Search for Expense Transactions History": a Script tool (not a Record Operation tool) that looks up records in the global table
-    x_snc_forecast_v_0_expense_transactions by cost center and vendor and returns expense
-    date, amount and description
-    Instructions:
-    1. Run Extract Cost Center with the event ID.
-    2. Run Search for Cost Center History with that cost center and say whether the months are
-    mostly On Target, Over Budget or Under Budget.
-    3. Run Search for Expense Transactions History with the cost center and vendor and say
-    whether this vendor has transacted before.
-    4. Run Budget Variance Analysis with the cost center and event ID and report its result,
-    including the Finance Case number if one was created.
-    Only users with the admin role can run it, and it uses the admin role for data access. Add
-    a trigger: when an Expense Transaction Event is created and Vendor is not empty, run as
-    the user admin (System Administrator), objective "Review expense event ${event_id}",
-    channel "Now Assist Panel" (the sys_cs_channel record of that name), trigger on.
-    Build and install the app without creating test records. An install doesn't build the
-    trigger's flow, so then re-save the trigger configuration with a GlideRecord update in
-    global scope (setForceUpdate(true), no field changes) and show the trigger_flow it gets.
-    ```
-2.  Click **Approve** each time Build Agent asks. You should see the agent with its four tools installed, and a **trigger_flow** named like **Expense Transaction Event - AI Agent: Forecast Variance \<your initials>**. Without that flow the trigger never fires.
-
-#### Walkthrough: What Build Agent Built
-
-Optional. Open the records Build Agent created to see how they fit together.
-
-1. **AI Agent Studio** > **Agentic Solutions** > **AI agents** > **Forecast Variance \<your initials>** ([open the list](/sn_aia_agent_list.do?sysparm_query=nameLIKEForecast%20Variance)), then click the **Edit** pencil on the agent. **Definitions** holds the four instructions, **Tools** lists the two subflows and two record lookups, and **Access rules** shows the admin role. **Triggers** shows the trigger on the Expense Transaction Event table.
-2. **Flow Designer** > **Subflows** > **Budget Variance Analysis** ([open the list](/sys_hub_flow_list.do?sysparm_query=name=Budget%20Variance%20Analysis)). The subflow calls the **Compute Budget Totals** action, then creates the Finance Case only when the cost center is over budget.
-3. **Flow Designer** > **Actions** > **Get Expense Event** ([open the list](/sys_hub_action_type_definition_list.do?sysparm_query=name=Get%20Expense%20Event)). The script step reads the connection from the **Get Expense Event** alias, calls the API and writes the records.
-
-### Manual Steps After Build Agent (manual route preview)
-
-These steps cover the manual part that follows the Build Agent prompts: the connection, the agent trigger and the flow run. They need the **Get Expense Event** alias, action and subflows and the agent that Build Agent created above. A full route without Build Agent would start earlier and also build those objects by hand. This section is a preview of it. Do these sections, then continue with **Walkthrough: Agent Runtime**.
+It uses the **Get Expense Event** alias, action and subflows and the **Forecast Variance Integration Hub Trigger** agent that come with the Forecast Variance app. Do these sections in order, then continue with **Walkthrough: Agent Runtime**.
 
 #### Manual: Connection Setup
 
@@ -307,7 +221,7 @@ For this section: Open AI Agent Studio > Forecast Variance Integration Hub Trigg
     <figure><img src="../.gitbook/assets/sc_ihub_ai_studio_search.png" alt=""><figcaption></figcaption></figure>
 3. Click on **Define the specialty**. This shows all the instructions for this AI Agent created in plain English. The **List of steps** describes the sequence, purpose, and nuances of the tools configured, which are shown in the next section. No further action is required in this section.&#x20;
 
-<mark style="color:$warning;">**In case you have issues with ServiceNow Otto with Extract Cost Center step later:**</mark> You may need to refine step 1 with instructions along the lines of (and feel free to make adjustments): 1. **When a new entry is created in x\_snc\_forecast\_v\_0\_expense\_transaction\_event, you look up the cost center using "Extract Cost Center" tool. This is done by using the event ID which has a format that starts with EXP, something like EXP-2025-IT-002-1007-01.**
+<mark style="color:$warning;">**In case you have issues with Now Assist with Extract Cost Center step later:**</mark> You may need to refine step 1 with instructions along the lines of (and feel free to make adjustments): 1. **When a new entry is created in x\_snc\_forecast\_v\_0\_expense\_transaction\_event, you look up the cost center using "Extract Cost Center" tool. This is done by using the event ID which has a format that starts with EXP, something like EXP-2025-IT-002-1007-01.**
 
 <figure><img src="../.gitbook/assets/sc_ihub_define_specialty.png" alt=""><figcaption></figcaption></figure>
 
@@ -325,7 +239,7 @@ For this section: Open AI Agent Studio > Forecast Variance Integration Hub Trigg
 
 <figure><img src="../.gitbook/assets/sc_ihub_add_tools_info.png" alt=""><figcaption></figcaption></figure>
 
-5. Under **Define security controls** > <mark style="color:green;">**a.)**</mark> click **Define data access** > <mark style="color:green;">**b.)**</mark> select **Dynamic user** from the drop down then > <mark style="color:green;">**c.)**</mark> add **admin** user as the **Approved role** if the field is not filled out yet. For this exercise we are using permissive authorisations but this is where you can tighten authorisations for your agents allowing mechanisms such as inheriting the authorisations of logged in user (Dynamic identity type) or a predefined set of access (AI User identity type).
+5. Under **Define security controls** > <mark style="color:green;">**a.)**</mark> click **Define data access** > <mark style="color:green;">**b.)**</mark> select **Dynamic user** from the drop down then > <mark style="color:green;">**c.)**</mark> add the role named exactly **admin** (description *The System Administrator role*) as the **Approved role** if the field is not filled out yet. On the agents that ship with the app this field arrives empty and **Save and continue** stays disabled until it is set. The picker lists many roles ending in `_admin`, so do not pick `x_snc_forecast_v_0.admin`. For this exercise we are using permissive authorisations but this is where you can tighten authorisations for your agents allowing mechanisms such as inheriting the authorisations of logged in user (Dynamic identity type) or a predefined set of access (AI User identity type).
 
 <figure><img src="../.gitbook/assets/sc_ihub_define_security.png" alt=""><figcaption></figcaption></figure>
 #### Manual: Configure AI Agent Trigger
@@ -346,9 +260,11 @@ Delete any existing trigger. Create new trigger: Table = Expense Transaction Eve
 
 <mark style="color:green;">**b.)**</mark> **Name**: **Create New Expense Transaction Event \<YOUR INITIALS>**
 
-<mark style="color:green;">**c.)**</mark> **Trigger**: toggle **ON**
+<mark style="color:green;">**c.)**</mark> **Trigger objective**: replace the default text with **Review expense event ${event_id}**. The agent reads this text to know which event to process.
 
-<mark style="color:green;">**d.)**</mark> Scroll down
+<mark style="color:green;">**d.)**</mark> **Trigger**: toggle **ON**
+
+<mark style="color:green;">**e.)**</mark> Scroll down
 
 <figure><img src="../.gitbook/assets/sc_ihub_trigger_details_1.png" alt=""><figcaption></figcaption></figure>
 
@@ -454,13 +370,13 @@ The agent reacts to new expense events, so remove the test event first and let t
 
 #### Walkthrough: Agent Runtime
 
-Look for the ServiceNow Otto badge. Open ServiceNow Otto chat. Expand to Modal view. Explore: the steps the agent ran, the cost center and vendor history, the budget analysis and the Finance Case link.
+Look for the Now Assist badge. Open Now Assist chat. Expand to Modal view. Explore: the steps the agent ran, the cost center and vendor history, the budget analysis and the Finance Case link.
 
-1. Look at the top right of any ServiceNow page. You will notice that there is a new **ServiceNow Otto badge**. This is the AI agent at work in the back end because the **Get Expense Event** subflow has created a record in the **Expense Transaction Event** table. Click on the **Otto/sparkle icon** with the updated badge count. <mark style="color:$warning;">**Note:**</mark> if the **ServiceNow Otto badge** does not appear, simply reload your page. <mark style="color:$warning;">**In some cases the badge won't load at all**</mark> so simply open Now Assist and look for new chats/correspondences. The agent can take a few minutes to start when the instance is busy. If nothing arrives after 10 minutes, start the agent by hand: **AI Agent Studio** > **Agentic Solutions** > **AI agents** tab > agent **Forecast Variance \<your initials>** > **Run test**, test scenario **Review expense event EXP-2025-IT-002-1007-01** > **Run single test**.
+1. Look at the top right of any ServiceNow page. You will notice that there is a new **Now Assist badge**. This is the AI agent at work in the back end because the **Get Expense Event** subflow has created a record in the **Expense Transaction Event** table. Click on the **Otto/sparkle icon** with the updated badge count. <mark style="color:$warning;">**Note:**</mark> if the **Now Assist badge** does not appear, simply reload your page. <mark style="color:$warning;">**In some cases the badge won't load at all**</mark> so simply open Now Assist and look for new chats/correspondences. The agent can take a few minutes to start when the instance is busy. If nothing arrives after 10 minutes, start the agent by hand: **AI Agent Studio** > **Agentic Solutions** > **AI agents** tab > agent **Forecast Variance \<your initials>** > **Run test**, test scenario **Review expense event EXP-2025-IT-002-1007-01** > **Run single test**.
 
 <figure><img src="../.gitbook/assets/sc_ihub_now_assist_badge_notification.png" alt=""><figcaption></figcaption></figure>
 
-2. This will open the **ServiceNow Otto** chat. Click on the two-headed diagonal arrow to Enter **Modal**.
+2. This will open the **Now Assist** chat. Click on the two-headed diagonal arrow to Enter **Modal**.
 
 <figure><img src="../.gitbook/assets/sc_ihub_now_assist_chat_expand.png" alt=""><figcaption></figcaption></figure>
 

@@ -32,7 +32,7 @@ This lab will walk you through integration of data coming from Cloud Data Wareho
 
 **Zero Copy Connector for ERP**
 
-<table><thead><tr><th width="83">Step</th><th width="106">Who</th><th>Description</th></tr></thead><tbody><tr><td><a href="lab-exercise-zero-copy-connectors.md#walkthrough-explore-zcc-for-erp-workspace">3</a></td><td>Student</td><td><strong>ZCC for ERP Workspace:</strong> Navigate to Zero Copy Connector for ERP Home. Explore the workspace layout.</td></tr><tr><td><a href="lab-exercise-zero-copy-connectors.md#hands-on-clone-erp-data-product-for-cost-center">4</a></td><td>Student</td><td><strong>Clone ERP Data Product:</strong> Clone the OOTB CP: Cost Center model. Label it SAP Cost Center. Assign ERP system S4D.</td></tr><tr><td><a href="lab-exercise-zero-copy-connectors.md#walkthrough-explore-zcc-for-erp-bapi-entity">5</a></td><td>Student</td><td><strong>ERP BAPI Entity:</strong> Review the BAPI_COSTCENTER_GETDETAIL1 entity. Explore Specify Inputs and Choose Outputs configurations.</td></tr><tr><td><a href="lab-exercise-zero-copy-connectors.md#walkthrough-explore-zcc-for-erp-extraction-tables">6</a></td><td>Student</td><td><strong>ERP Extraction Tables:</strong> Filter and review SAP Cost Center extraction table. Navigate to the target table containing Cost Center Master Data from SAP.</td></tr></tbody></table>
+<table><thead><tr><th width="83">Step</th><th width="106">Who</th><th>Description</th></tr></thead><tbody><tr><td><a href="lab-exercise-zero-copy-connectors.md#walkthrough-explore-zcc-for-erp-workspace">3</a></td><td>Student</td><td><strong>ZCC for ERP Workspace:</strong> Navigate to Zero Copy Connector for ERP Home. Explore the workspace layout.</td></tr><tr><td><a href="lab-exercise-zero-copy-connectors.md#hands-on-clone-erp-data-product-for-cost-center">4</a></td><td>Student</td><td><strong>Clone ERP Data Product:</strong> Clone the OOTB CP: Cost Center model. Label it SAP Cost Center Lab followed by your initials. Assign ERP system S4D.</td></tr><tr><td><a href="lab-exercise-zero-copy-connectors.md#walkthrough-explore-zcc-for-erp-bapi-entity">5</a></td><td>Student</td><td><strong>ERP BAPI Entity:</strong> Review the BAPI_COSTCENTER_GETDETAIL1 entity. Explore Specify Inputs and Choose Outputs configurations.</td></tr><tr><td><a href="lab-exercise-zero-copy-connectors.md#walkthrough-explore-zcc-for-erp-extraction-tables">6</a></td><td>Student</td><td><strong>ERP Extraction Tables:</strong> Filter and review SAP Cost Center extraction table. Navigate to the target table containing Cost Center Master Data from SAP.</td></tr></tbody></table>
 
 **Zero Copy Connector for SQL**
 
@@ -171,7 +171,7 @@ This provides the steps needed to connect ServiceNow to the ERP system to obtain
 
 #### Hands-on: Clone ERP Data Product for Cost Center
 
-Clone the OOTB CP: Cost Center model. Label it SAP Cost Center. Assign ERP system S4D.
+Clone the OOTB CP: Cost Center model. Label it SAP Cost Center Lab followed by your initials. Assign ERP system S4D.
 
 1.  Click on <mark style="color:green;">**a.)**</mark> **Models (database icon)** > <mark style="color:green;">**b.)**</mark> click **Model Name** > **more (vertical three dots)** > <mark style="color:green;">**c.)**</mark> type **CP: Cost Center** > <mark style="color:green;">**d.)**</mark> click **Apply**. We will replicate the structure of this OOTB data model.
 
@@ -182,7 +182,7 @@ Clone the OOTB CP: Cost Center model. Label it SAP Cost Center. Assign ERP syste
 3.  Note the <mark style="color:green;">**a.)**</mark> popup that indicates that you are opening an **ERP Data Product** which is delivered as OOTB templates that customers can use to ramp-up creation of ERP models, which means it cannot be edited. Click <mark style="color:green;">**b.)**</mark> **Clone** to create a copy of this model. If one or two guided-tour dialogs open on the model page, close them and answer **No** to **Stop Guided Tour**.
 
     <figure><img src="../.gitbook/assets/sc_zcc_clone_popup.png" alt=""><figcaption></figcaption></figure>
-4.  Provide the label for the cloned model as <mark style="color:green;">**a.)**</mark> **SAP Cost Center Lab** and take note of the Target application which should be <mark style="color:green;">**b.)**</mark> **Forecast Variance**. Click <mark style="color:green;">**c.)**</mark> Clone this model once done.
+4.  Provide the label for the cloned model as <mark style="color:green;">**a.)**</mark> **SAP Cost Center Lab \<YOUR INITIALS>** (for example SAP Cost Center Lab QB; the lab already contains a model called SAP Cost Center Lab, so the initials keep your clone apart) and take note of the Target application which should be <mark style="color:green;">**b.)**</mark> **Forecast Variance**. Click <mark style="color:green;">**c.)**</mark> Clone this model once done.
 
     <figure><img src="../.gitbook/assets/sc_zcc_clone_model_details.png" alt="" width="450"><figcaption></figcaption></figure>
 5.  After cloning the model you will be directed to its configuration screen. Assign the <mark style="color:green;">**a.)**</mark> ERP system name as S4D then <mark style="color:green;">**b.)**</mark> click Save. This will set up your model to use an ERP system that the ServiceNow instance is integrated to via Connections & Credentials. Then, <mark style="color:green;">**c.)**</mark> click **Manage model**.
@@ -199,7 +199,7 @@ You can let Build Agent clone the model for you.
 1.  Paste this prompt and send it.
 
     ```
-    Clone the ERP model "CP: Cost Center" (Function Call variant) as "SAP Cost Center Lab"
+    Clone the ERP model "CP: Cost Center" (Function Call variant) as "SAP Cost Center Lab <your initials>"
     in the Forecast Variance app, and set its ERP system to S4D.
     First confirm the system property sn_erp_integration.enableModelModification is true.
     Method: from a script in the x_snc_forecast_v_0 scope, run the operation_script of the
@@ -269,7 +269,7 @@ Navigate to Zero Copy Connectors. Review the established PostgreSQL connection.
 1.  Navigate to **All** > <mark style="color:green;">**a.)**</mark> type **Zero Copy Connectors** > <mark style="color:green;">**b.)**</mark> click **Zero Copy Connectors (Workflow Data Fabric)**. This opens the **Zero Copy Connector Hub**.
 
     <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_zcc_pg_nav.png" alt="" width="320"><figcaption></figcaption></figure>
-2.  Go to **Established connections** > **Forecast Variance Postgres**. <mark style="color:red;">**Note:**</mark> this connection is configured specifically for instances used in ServiceNow-led labs.
+2.  Go to **Established connections** > **Forecast Variance Postgres**. <mark style="color:red;">**Note:**</mark> this connection is configured specifically for instances used in ServiceNow-led labs. <mark style="color:red;">**lab.service-now.com instances:**</mark> the connection is not there. The hub lists only **Apache Iceberg**, **SAP ECC** and **SAP S/4HANA** under **Available connectors**, and the **Established connections** are Alectri Finance FV, AlectriBigQuery, AlectriOracle, AlectriRedshift, ServiceNow local instance and Snowflake Connection. There is no **Forecast Variance Postgres** connection and no PostgreSQL tile, so the PostgreSQL parts of this page cannot be done until your facilitator adds the connection.
 
     <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_zcc_pg_established.png" alt="" width="560"><figcaption></figcaption></figure>
 3.  The **Connection details** tab shows how the connection is configured: <mark style="color:green;">**a.)**</mark> a JDBC URL to the Neon database and <mark style="color:green;">**b.)**</mark> the read-only user **wdf\_lab\_reader**. No action needs to be done for this step.
@@ -279,6 +279,8 @@ Navigate to Zero Copy Connectors. Review the established PostgreSQL connection.
 #### Hands-on: Configure Column Mappings
 
 Create a data fabric table from lab\_cc\_summary. Set Cost Center as a Reference field to the ERP extraction table. Set GL Account as primary key.
+
+If the **Data assets** tab shows an error the first time you open it, click **Refresh assets** and wait until the list loads.
 
 1.  Go to <mark style="color:green;">**a.)**</mark> **Data assets** > <mark style="color:green;">**b.)**</mark> **public**, and beside **lab\_cc\_summary** <mark style="color:green;">**c.)**</mark> click **Create data fabric table**. This screen lists the tables in the database; this lab uses only **lab\_cc\_summary**.
 
@@ -293,6 +295,8 @@ Create a data fabric table from lab\_cc\_summary. Set Cost Center as a Reference
 
     <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_zcc_pg_cost_center_reference.png" alt=""><figcaption></figcaption></figure>
 5.  Set <mark style="color:green;">**a.)**</mark> **Table** to **SAP Cost Center** (**sn\_erp\_integration\_cost\_center**, which you set up in the ZCC for ERP exercise) and <mark style="color:green;">**b.)**</mark> **Reference key** to **Cost Center**, then click <mark style="color:green;">**c.)**</mark> **Set Reference**.
+
+    If the **Reference key** list stays empty, your instance has no SAP Cost Center table yet: click **Cancel**, leave **cost\_center** as **String**, and continue with the next step. The rest of the exercise works the same.
 
     <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_zcc_pg_set_reference.png" alt="" width="444"><figcaption></figcaption></figure>
 6.  Turn on <mark style="color:green;">**a.)**</mark> **Primary** for **gl\_account**, then click <mark style="color:green;">**b.)**</mark> **Finish**.
