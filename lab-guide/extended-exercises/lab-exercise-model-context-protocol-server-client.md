@@ -34,13 +34,13 @@ This exercise does not cover the creation of the MCP Service from Neon as that r
 
 **AI Agent Configuration**
 
-<table><thead><tr><th width="83">Step</th><th width="106">Who</th><th>Description</th></tr></thead><tbody><tr><td><a href="lab-exercise-model-context-protocol-server-client.md#hands-on-configure-new-ai-agent-for-mcp-scenario">3</a></td><td>Student</td><td><strong>Configure new AI Agent:</strong> Duplicate your Forecast Variance agent (with your initials). Rename it to Forecast Variance Neon MCP Lab.</td></tr><tr><td><a href="lab-exercise-model-context-protocol-server-client.md#hands-on-configure-mcp-step-and-tool">4</a></td><td>Student</td><td><strong>Configure MCP Step and Tool:</strong> Add MCP instructions to the agent specialty. Add the variance-baseline-search MCP server tool from Neon. Configure tool name, description, and execution mode.</td></tr><tr><td><a href="lab-exercise-model-context-protocol-server-client.md#walkthrough-complete-ai-agent-configuration">5</a></td><td>Student</td><td><strong>Complete AI Agent Configuration:</strong> Accept default security controls. Configure channels and status. Save and test.</td></tr></tbody></table>
+<table><thead><tr><th width="83">Step</th><th width="106">Who</th><th>Description</th></tr></thead><tbody><tr><td><a href="lab-exercise-model-context-protocol-server-client.md#hands-on-configure-mcp-step-and-tool">3</a></td><td>Student</td><td><strong>Configure MCP Step and Tool:</strong> Open your Forecast Variance agent (with your initials). Add MCP instructions to the agent specialty. Add the variance-baseline-search MCP server tool from Neon. Configure tool name, description, and execution mode.</td></tr></tbody></table>
 
 **AI Agent Testing**
 
-<table><thead><tr><th width="83">Step</th><th width="106">Who</th><th>Description</th></tr></thead><tbody><tr><td><a href="lab-exercise-model-context-protocol-server-client.md#hands-on-test-and-review-custom-ai-agent">6</a></td><td>Student</td><td><strong>Test AI Agent:</strong> Enter test prompt to process an expense event. Verify the MCP tool returns matching cost center data from Neon.</td></tr></tbody></table>
+<table><thead><tr><th width="83">Step</th><th width="106">Who</th><th>Description</th></tr></thead><tbody><tr><td><a href="lab-exercise-model-context-protocol-server-client.md#hands-on-test-and-review-custom-ai-agent">4</a></td><td>Student</td><td><strong>Test AI Agent:</strong> Enter test prompt to process an expense event. Verify the MCP tool returns matching cost center data from Neon.</td></tr></tbody></table>
 
-<table><thead><tr><th width="83">Step</th><th width="106">Who</th><th>Description</th></tr></thead><tbody><tr><td><a href="lab-exercise-model-context-protocol-server-client.md#conclusion">7</a></td><td>Facilitator</td><td><strong>Conclusion:</strong> Walk through how MCP allows ServiceNow to connect to external systems using LLM-powered integrations as an alternative to traditional APIs.</td></tr></tbody></table>
+<table><thead><tr><th width="83">Step</th><th width="106">Who</th><th>Description</th></tr></thead><tbody><tr><td><a href="lab-exercise-model-context-protocol-server-client.md#conclusion">5</a></td><td>Facilitator</td><td><strong>Conclusion:</strong> Walk through how MCP allows ServiceNow to connect to external systems using LLM-powered integrations as an alternative to traditional APIs.</td></tr></tbody></table>
 
 ### Data flow
 
@@ -99,7 +99,7 @@ graph LR
 
 > **Color Legend:** 🟡 Now Assist | 🟢 Platform | 🟣 Workflow Data Fabric | 🔵 External Systems | ⚪ User Interaction
 >
-> [📊 View High-Resolution Diagram](https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/dataflow_mcp.png)
+> [📊 View High-Resolution Diagram](../.gitbook/assets/dataflow_mcp.png)
 
 ### MCP Client Configuration
 
@@ -107,11 +107,11 @@ graph LR
 
 Navigate to AI Agent Studio Settings. Add a new MCP Server entry for Neon with API Key authentication.
 
-**Check the scope first.** The application scope (globe icon) decides where the MCP server, its alias and the agent copy are created. Click the <mark style="color:green;">**a.)**</mark> **globe icon** and make sure <mark style="color:green;">**b.)**</mark> **Forecast Variance** is selected. If it shows another scope, switch it before you continue. If the globe icon is not in the header (it moves once the Otto panel is on), use the header three-dot menu > **Scope selectors** > **Application scope**.
+**Check the scope first.** The application scope (globe icon) decides where the MCP server, its alias and the agent copy are created. Click the <mark style="color:green;">**a.)**</mark> **globe icon** and make sure <mark style="color:green;">**b.)**</mark> **Forecast Variance** is selected. If it shows another scope, switch it before you continue.
 
 <figure><img src="../.gitbook/assets/sc_fund_exercise_scope.png" alt=""><figcaption></figcaption></figure>
 
-1. Navigate to All > type **AI Agent Studio**. On lab.service-now.com builds the left bar has **Manage MCP servers** as a menu entry that opens the list directly (or go to `/now/agent-studio/manage-mcp-servers`); in that case skip to step 2. Otherwise, in the left bar click <mark style="color:green;">**a.)**</mark> **Settings** (gear icon). In the **Settings** page, expand <mark style="color:green;">**b.)**</mark> **Manage Model Contextual Protocol (MCP) Servers** and click <mark style="color:green;">**c.)**</mark> **View** next to **MCP servers**.
+1. Navigate to All > type **AI Agent Studio**. In the left bar click <mark style="color:green;">**a.)**</mark> **Settings** (gear icon). In the **Settings** page, expand <mark style="color:green;">**b.)**</mark> **Manage Model Contextual Protocol (MCP) Servers** and click <mark style="color:green;">**c.)**</mark> **View** next to **MCP servers**.
 
 <figure><img src="../.gitbook/assets/sc_mcp_aia_settings_mcp.png" alt=""><figcaption></figcaption></figure>
 
@@ -119,7 +119,7 @@ Navigate to AI Agent Studio Settings. Add a new MCP Server entry for Neon with A
 
 <figure><img src="../.gitbook/assets/sc_mcp_aia_servers_list.png" alt=""><figcaption></figcaption></figure>
 
-3. In the **Add MCP Server** dialog enter the details below. On lab.service-now.com builds the dialog has two screens: **Name**, **Authentication type** (default **OAuth 2.1**, choose **API Key**) and **MCP server URL** first, then click **Next** and enter the **API Key**.
+3. In the **Add MCP Server** dialog enter the details below. The **API Key** field appears after you choose **API Key** as the authentication type.
 
 <mark style="color:green;">**a.)**</mark> **Name:** **Neon MCP Lab**
 
@@ -133,83 +133,33 @@ Note: there should be the word **Bearer** as a prefix so your value in the API K
 
 <figure><img src="../.gitbook/assets/sc_mcp_aia_server_add.png" alt=""><figcaption></figcaption></figure>
 
-4. Click **Add**. On lab.service-now.com builds two things can go wrong here. If a server with the same name already exists, the dialog fails with **Failed to create Connection Record using API key**: use a different name or remove the old one. After the server is created, open its connection (All > **Connections & Credentials** > **Connections** > the new Neon connection) and check **Connection URL**. It must read `https://mcp.neon.tech/mcp`; on the 7021 run it was saved as `https://mcp.neon.tech/` (the `/mcp` path was lost), and then adding the tool shows **Unable to fetch the tools for the MCP server**. Set the URL to `https://mcp.neon.tech/mcp` and click **Update**. The new server opens. If **Application** reads **Global**, the browser session was in Global scope: switch to **Forecast Variance** first and add the server again. Check that <mark style="color:green;">**a.)**</mark> **Application** reads **Forecast Variance** and that <mark style="color:green;">**b.)**</mark> **Tools** lists the Neon tools, such as **Add an OAuth provider** and **Compare database schema**.
+4. Click **Add**. The new server opens. Check that <mark style="color:green;">**a.)**</mark> **Application** reads **Forecast Variance** and that <mark style="color:green;">**b.)**</mark> **Tools** lists the Neon tools, such as **Add an OAuth provider** and **Compare database schema**.
 
 <figure><img src="../.gitbook/assets/sc_mcp_aia_server_created.png" alt=""><figcaption></figcaption></figure>
 
 ### AI Agent Configuration
 
-#### Hands-On: Configure new AI Agent for MCP scenario
-
-This provides the steps needed to connect ServiceNow to an MCP ([Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro)) Server tool configured in Neon. ServiceNow can serve as an MCP Client to connect to any solution that has MCP support.
-
-This exercise does not cover the creation of the MCP Service from Neon as that requires administrator rights and CDW expertise which may not be widely available to various personas.
-
-1. Navigate to All > <mark style="color:green;">**a.)**</mark> type **AI Agent Studio** > <mark style="color:green;">**b.)**</mark> click on **Create and Manage**.
-
-<figure><img src="../.gitbook/assets/sc_common_agent_studio_create_manage.png" alt=""><figcaption></figcaption></figure>
-
-2. Go to **AI agents** tab > <mark style="color:green;">**a.)**</mark> click **Conditions** > <mark style="color:green;">**b.)**</mark> select **Field** as **Name** <mark style="color:green;">**c.)**</mark> **Operator** as **is** and for <mark style="color:green;">**d.)**</mark> Value type **Forecast Variance** (your agent is listed with your initials after the name) and hit **Return/Enter ↵**. Click on the <mark style="color:green;">**e.)**</mark> result.
-
-   On lab.service-now.com builds the keyword search returns 0 rows and the agents have no initials. Use **Filter** > **Name** > **starts with** > **Forecast Variance** instead. Three agents are listed: **Forecast Variance**, **Forecast Variance Integration Hub Trigger** and **Forecast Variance Snowflake MCP**. Duplicate the one named exactly **Forecast Variance**.
-
-<figure><img src="../.gitbook/assets/sc_zcc_agent_studio_search.png" alt=""><figcaption></figcaption></figure>
-
-3. Click on **Forecast Variance \<your initials>** (on lab.service-now.com builds: **Forecast Variance**).
-
-<figure><img src="../.gitbook/assets/sc_zcc_forecast_variance_agent.png" alt=""><figcaption></figcaption></figure>
-
-4.  Click on <mark style="color:green;">**a.)**</mark> **more (vertical three dots)** > <mark style="color:green;">**b.)**</mark> **Duplicate**. On lab.service-now.com builds use the **Duplicate** icon at the right end of the agent's row in the list instead.
-
-    <figure><img src="../.gitbook/assets/sc_mcp_duplicate_agent_menu.png" alt=""><figcaption></figcaption></figure>
-5.  You will get a prompt to confirm whether you want to duplicate the agent. Click **Duplicate**.
-
-    <figure><img src="../.gitbook/assets/sc_mcp_duplicate_confirm.png" alt=""><figcaption></figcaption></figure>
-6.  In the new Agent screen, go to the **AI agent name** and rename it to **Forecast Variance Neon MCP Lab**. On lab.service-now.com builds the copy opens in the setup wizard (**Define the specialty**, **Add tools and information**, **Define security controls**, **Add triggers**, **Select channels and status**), not on a canvas. A **Save updates?** dialog appears when you leave a step: confirm it. In **Define security controls**, user access shows **Allow if true** and data access **Dynamic user** with the approved role **admin**; if the role field is empty, add the role named exactly **admin**.
-
-    Scope: a duplicate made while the scope is **Global** lands in Global. Switch to **Forecast Variance** (header three-dot menu > **Scope selectors** > **Application scope**) before you duplicate.
-
-    <figure><img src="../.gitbook/assets/sc_mcp_rename_agent_neon.png" alt=""><figcaption></figcaption></figure>
-
-#### Walkthrough: Complete AI Agent configuration
-
-Accept default security controls. Configure channels and status. Save and test.
-
-1.  On the specialty page click **Save and Continue**, then on the tools page click **Save and Continue** again without changing anything (you add the MCP step and tool in the next section). If a **Save updates?** dialog appears, click **Save updates**.
-
-2.  Since this is copied from an existing AI Agent configuration, simply accept the default values for **Define security controls** and its 2 sub-items. If **Define user access** shows **Users with specific roles** with an empty **Role(s)** field, type **admin** and pick it; **Save and continue** stays disabled until a role is set. Also keep A**dd triggers value** blank.
-
-    <figure><img src="../.gitbook/assets/sc_mcp_security_defaults.png" alt=""><figcaption></figcaption></figure>
-3.  Finally, click on <mark style="color:green;">**a.)**</mark> **Select channels and status**. This configures the availability of the AI Agent. In this case, it is enabled and can be accessed using <mark style="color:green;">**b.)**</mark>**&#x20;Now Assist panel** (named **Otto panel** on some instances) toggled on as well as via <mark style="color:green;">**c.)**</mark>**&#x20;Now Assist in Virtual Agent** (named **Otto chat assistants** on some instances) added as chat assistant. Click <mark style="color:green;">**d.)**</mark>**&#x20;Save and test**. <mark style="color:$warning;">**Note:**</mark> if Chat Assistants (step <mark style="color:green;">**2.c.**</mark>) does not give you options, check and execute the steps in [Lab Exercise: Integration Hub > Platform Configuration](https://servicenow-lf.gitbook.io/the-workflow-data-fabric-loom/main-exercises/lab-exercise-integration-hub#preparation-platform-configuration) > Steps 9 to 18; esp. if you are doing this lab standalone or have skipped the [Lab Exercise: Integration Hub](https://servicenow-lf.gitbook.io/the-workflow-data-fabric-loom/main-exercises/lab-exercise-integration-hub) portion.
-
-    <figure><img src="../.gitbook/assets/sc_mcp_channels_status_neon.png" alt=""><figcaption></figcaption></figure>
-4.  You **MIGHT** be alerted of potential duplicates but this is due to the multiple AI Agents created to test various integration scenarios. Click **Ignore and continue**.
-
-    <figure><img src="../.gitbook/assets/sc_mcp_duplicate_warning.png" alt=""><figcaption></figcaption></figure>
-
-5. Close the test tab. The copy is now saved and appears in the new AI Agent Studio.
-
 #### Hands-On: Configure MCP Step and Tool
 
-Open the copy in the new AI Agent Studio. Add the MCP instructions to the agent. Add the Run SQL MCP server tool from Neon. Configure tool name, description, and execution mode.
+Open your **Forecast Variance \<your initials>** agent (the one you built in the Integration Hub exercise) in the new AI Agent Studio. Add the MCP instructions to the agent. Add the Run SQL MCP server tool from Neon. Configure tool name, description, and execution mode.
 
 1. Navigate to All > type **AI Agent Studio** > click on **Agentic Solutions**.
 
 <figure><img src="../.gitbook/assets/sc_mcp_aia_agentic_solutions_nav.png" alt=""><figcaption></figcaption></figure>
 
-2. In the list, select the **AI agents** tab, type **Forecast Variance Neon MCP Lab** in **Search** and click the agent. The agent opens as a canvas. On lab.service-now.com builds, open the agent from **Create and manage** > **AI agents** instead and continue in the setup wizard; steps 3 to 10 below map to the wizard as follows.
+2. In the list, select the **AI agents** tab, type **Forecast Variance** in **Search** and click your agent **Forecast Variance \<your initials>**. The agent opens as a canvas.
 
-3. (Canvas builds) Click the **Edit** pencil on the agent in the middle of the canvas. The editor opens with the sections **Definitions, Tools, Access rules, Test scenarios, Triggers, Channels** and **Memories**.
+3. Click the **Edit** pencil on the agent in the middle of the canvas. The editor opens with the sections **Definitions, Tools, Access rules, Test scenarios, Triggers, Channels** and **Memories**. If the page shows a yellow **Read-only** banner and there is no **Edit** pencil, the current application is **Global**: click the **globe icon**, choose **Application scope > Forecast Variance**, and reload the agent.
 
 <figure><img src="../.gitbook/assets/sc_mcp_aia_agent_canvas_edit.png" alt=""><figcaption></figcaption></figure>
 
-4. In **Definitions > How-to instructions** (wizard builds: **Define the specialty**, scroll down to **List of steps**) go to **Step 2** (the agent you built in Integration Hub) and add one more bullet under it: **Also run the MCP tool "Get Details via Neon MCP" as a secondary check. Only return one entry (limit = 1). Columns should be \["COST\_CENTER", "ACTUAL\_AMOUNT\_USD", "BASELINE\_AMOUNT\_USD", "VARIANCE", "VARIANCE\_PCT"]**.
+4. In **Definitions > How-to instructions** go to **Step 2** (the agent you built in Integration Hub) and add one more bullet under it: **Also run the MCP tool "Get Details via Neon MCP" as a secondary check. Only return one entry (limit = 1). Columns should be \["COST\_CENTER", "ACTUAL\_AMOUNT\_USD", "BASELINE\_AMOUNT\_USD", "VARIANCE", "VARIANCE\_PCT"]**. Saving the agent in the new studio can clear its **Strategy**; if the test in the last step does not start, set the Strategy to **ReAct** as described in **If the test shows an error instead of results**.
 
-5. Go to the **Tools** section (wizard builds: the **Add tools and information** page) and click <mark style="color:green;">**a.)**</mark> **+ Add tool** > <mark style="color:green;">**b.)**</mark> **Create new tool**.
+5. Go to the **Tools** section and click <mark style="color:green;">**a.)**</mark> **+ Add tool** > <mark style="color:green;">**b.)**</mark> **Create new tool**.
 
 <figure><img src="../.gitbook/assets/sc_mcp_aia_add_tool_menu.png" alt=""><figcaption></figcaption></figure>
 
-6. In the list of tool types, click **MCP server tool**. A new tab **MCP server tool** opens next to the agent tab. On lab.service-now.com builds the menu is **Add tool** > **MCP server tool** and a dialog opens instead of a new tab.
+6. In the list of tool types, click **MCP server tool**. A new tab **MCP server tool** opens next to the agent tab.
 
 <figure><img src="../.gitbook/assets/sc_mcp_aia_tool_type_menu.png" alt=""><figcaption></figcaption></figure>
 
@@ -228,7 +178,7 @@ Open the copy in the new AI Agent Studio. Add the MCP instructions to the agent.
 
 <mark style="color:green;">**c.)**</mark> **Execution mode**: **Autonomous**
 
-9. Click <mark style="color:green;">**d.)**</mark> **Save** (top right of the tool tab). In the wizard dialog click **Add**; the tool then shows under **Model Context Protocol tools**.
+9. Click <mark style="color:green;">**d.)**</mark> **Save** (top right of the tool tab).
 
 <figure><img src="../.gitbook/assets/sc_mcp_aia_tool_settings.png" alt=""><figcaption></figcaption></figure>
 
@@ -252,9 +202,11 @@ Once the event exists, the list shows one row with Event ID **EXP-2025-IT-002-10
 
 <figure><img src="../.gitbook/assets/sc_mcp_event_list_row.png" alt=""><figcaption></figcaption></figure>
 
-1. In the new AI Agent Studio, open the agent canvas (All > AI Agent Studio > **Agentic Solutions** > **Forecast Variance Neon MCP Lab**) and click **Run test**. On lab.service-now.com builds there is no canvas or **Run test** dialog: go to AI Agent Studio > **Testing** > **Manual Test** > **AI agent or workflow**, pick **Forecast Variance Neon MCP Lab**, and send **Help me process EXP-2025-IT-002-1007-01**. Turn on the Otto panel and activate the default assistant first (see **Preparation: Initial Checks** in the Integration Hub page), and create the two **Invoked from AI** ACLs from that page's platform preparation, or the run stops at **Access verification** with **Access denied**.
+1. In the new AI Agent Studio, open the agent canvas (All > AI Agent Studio > **Agentic Solutions** > **AI agents** > **Forecast Variance \<your initials>**) and click **Run test**.
 
-2. In the **Run a test** dialog, <mark style="color:green;">**a.)**</mark> keep **Single test** selected, <mark style="color:green;">**b.)**</mark> check that **Test scenario** shows **Help me process EXP-2025-IT-002-1007-01** (type it if it is empty) and <mark style="color:green;">**c.)**</mark> click **Run single test**.
+<figure><img src="../.gitbook/assets/sc_mcp_aia_canvas_run_test.png" alt=""><figcaption></figcaption></figure>
+
+2. In the **Run a test** dialog, <mark style="color:green;">**a.)**</mark> keep **Single test** selected, <mark style="color:green;">**b.)**</mark> under **Test scenario** pick **Review expense event EXP-2025-IT-002-1007-01** (or type it under **or write your own**) and <mark style="color:green;">**c.)**</mark> click **Run single test**.
 
 <figure><img src="../.gitbook/assets/sc_mcp_aia_run_test_dialog.png" alt=""><figcaption></figcaption></figure>
 
@@ -272,11 +224,11 @@ The test chat may answer with this text instead of the review:
 >
 > There are no agents available at the moment. Please try again later.
 
-Saving the agent in the new AI Agent Studio can clear its **Strategy**, and an agent without a Strategy cannot run. The new studio has no field for it, so you set it in the **AI Agents** list. The screenshots show the test agent of this lab; yours is named **Forecast Variance Neon MCP Lab**.
+Saving the agent in the new AI Agent Studio can clear its **Strategy**, and an agent without a Strategy cannot run. The new studio has no field for it, so you set it in the **AI Agents** list. The screenshots show another agent of this lab; yours is named **Forecast Variance \<your initials>**.
 
 1. Navigate to All, type **sn\_aia\_agent.list** and press **Enter**. The **AI Agents** list opens.
 
-2. In the **Name** search box type **Forecast Variance Neon MCP Lab** and press **Enter**. Look at the **Strategy** column of your agent. If it shows <mark style="color:green;">**a.)**</mark> **(empty)**, continue. If it shows **ReAct**, the Strategy is not the cause of your error.
+2. In the **Name** search box type **Forecast Variance** and press **Enter**. Look at the **Strategy** column of your agent. If it shows <mark style="color:green;">**a.)**</mark> **(empty)**, continue. If it shows **ReAct**, the Strategy is not the cause of your error.
 
 <figure><img src="../.gitbook/assets/sc_mcp_fix_strategy_blank.png" alt=""><figcaption></figcaption></figure>
 

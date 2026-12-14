@@ -99,9 +99,9 @@ graph TB
 
 ### Preparation
 
-1. Complete the [**Integration Hub** lab](../main-exercises/lab-exercise-integration-hub.md) first. This lab reuses the **Forecast Variance** agent and trigger that are already on your instance, so there is nothing to build for them.
+1. Complete the [**Integration Hub** lab](../main-exercises/lab-exercise-integration-hub.md) first. This lab reuses its **Forecast Variance \<your initials>** agent and trigger. If you skipped it, build the agent with the Integration Hub prompts before you run step 8.
 2. Click the **scope** (globe icon) and select **Forecast Variance**. Everything you create below must be in this scope.
-3. Ask your Lab Admin to confirm that **ServiceNow Stream Connect Kafka Connection** and **ServiceNow Stream Connect Direct Kafka** are installed on your instance and that your user has the roles `stream_connect_admin`, `stream_connect_api` and `kafka_admin`. The `admin` user can open every form in this lab.
+3. Ask your Lab Admin to confirm that **Stream Connect for Direct Kafka** is installed on your instance and that your user has the roles `stream_connect_admin`, `stream_connect_api` and `kafka_admin`.
 
 ### Build the Kafka source on Aiven
 
@@ -149,23 +149,21 @@ graph TB
 
 Create these records in this order, in the **Forecast Variance** scope. Type each table name in the All menu followed by `.list`, then click **New**.
 
-> The screenshots in this section come from a reference run that used the names `snc_lab_clab` and `expense-events_clab`. Use `snc_lab` and `expense-events` as written in the steps.
-
 1.  **Kafka credentials** (`kafka_credentials`). Set <mark style="color:green;">**a.)**</mark> **Name** `Aiven Kafka Credential`, <mark style="color:green;">**b.)**</mark> **Security protocol** `SASL_SSL`, <mark style="color:green;">**c.)**</mark> **SASL Mechanism** `SCRAM-SHA-512`, <mark style="color:green;">**d.)**</mark> **User name** `snc_lab` and <mark style="color:green;">**e.)**</mark> **Password** the password you copied. Leave **Use SSL truststore** unticked. Save.
 
-    <figure><img src="../assets/sc_clabkafka_sn_credential.png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../assets/sc_kafka_sn_credential.png" alt=""><figcaption></figcaption></figure>
 2.  **Connection & Credential Aliases** (`sys_alias`). Set <mark style="color:green;">**a.)**</mark> **Name** `Aiven Kafka`, <mark style="color:green;">**b.)**</mark> **Type** `Connection and Credential` and <mark style="color:green;">**c.)**</mark> **Connection type** `Kafka`. Save. The connection in the next step cannot be saved without this alias.
 
-    <figure><img src="../assets/sc_clabkafka_sn_alias.png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../assets/sc_kafka_sn_alias.png" alt=""><figcaption></figcaption></figure>
 3.  **Kafka Connection** (`kafka_connection`). Set <mark style="color:green;">**a.)**</mark> **Name** `Aiven Kafka Connection`, <mark style="color:green;">**b.)**</mark> **Credential** `Aiven Kafka Credential`, <mark style="color:green;">**c.)**</mark> **Connection alias** `Aiven Kafka` and <mark style="color:green;">**d.)**</mark> **Bootstrap servers** `<host>:<port>` from the Aiven Overview, in one field (for example `kafka-xxxx-yourproject.k.aivencloud.com:23588`). Leave **Use MID server** unticked. Save.
 
-    <figure><img src="../assets/sc_clabkafka_sn_connection.png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../assets/sc_kafka_sn_connection.png" alt=""><figcaption></figcaption></figure>
 4.  **Direct Kafka Clusters** (`sys_kafka_direct_cluster`). Set **Name** `Aiven Kafka Cluster` and **External Kafka** `Aiven Kafka`. Save, then click the related link **Test Direct Kafka Connection**. You should see **Connection validated**.
 
-    <figure><img src="../assets/sc_clabkafka_sn_test_connection.png" alt=""><figcaption></figcaption></figure>
-5.  Close the dialog, wait about **a minute** and reload the cluster. The topic `expense-events` is then listed under **Direct Kafka Topics**. ServiceNow cannot create topics by hand, they appear after a successful test, and the list stays empty until the first sync finishes.
+    <figure><img src="../assets/sc_kafka_sn_test_connection.png" alt=""><figcaption></figcaption></figure>
+5.  Close the dialog and reload the cluster. The topic `expense-events` is now listed under **Direct Kafka Topics**. ServiceNow cannot create topics by hand, they appear after a successful test.
 
-    <figure><img src="../assets/sc_clabkafka_sn_cluster_topics.png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../assets/sc_kafka_sn_cluster_topics.png" alt=""><figcaption></figcaption></figure>
 
 > **If Test Connection fails:** "invalid credentials" means the password or user name is wrong, and "Topic authorization failed" means the read ACL is missing. A host with the port in a separate field also fails, the port must be in **Bootstrap servers**.
 
@@ -173,13 +171,13 @@ Create these records in this order, in the **Forecast Variance** scope. Type eac
 
 1.  **Topic Alias** (`sys_sc_topic_alias`). Set <mark style="color:green;">**a.)**</mark> **Name** `expense-events-alias`. Save.
 
-    <figure><img src="../assets/sc_clabkafka_sn_topic_alias.png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../assets/sc_kafka_sn_topic_alias.png" alt=""><figcaption></figcaption></figure>
 2.  Open the topic `expense-events` from the cluster, set <mark style="color:green;">**a.)**</mark> **Topic Alias** to `expense-events-alias` and click **Update**. Link the alias here only, not in two places.
 
-    <figure><img src="../assets/sc_clabkafka_sn_topic_linked.png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../assets/sc_kafka_sn_topic_linked.png" alt=""><figcaption></figcaption></figure>
 3.  **Script Consumer** (`sys_kafka_script_consumer`). Set **Name** `Expense Events Consumer`, <mark style="color:green;">**a.)**</mark> **Delivery guarantee** `No lost but duplicates`, <mark style="color:green;">**b.)**</mark> **Serialization format** `Plain Text`, and paste the script below into <mark style="color:green;">**c.)**</mark> **Event consumer**. Save.
 
-    <figure><img src="../assets/sc_clabkafka_sn_consumer.png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../assets/sc_kafka_sn_consumer.png" alt=""><figcaption></figcaption></figure>
 
     ```javascript
     (function process(messages) {
@@ -218,18 +216,18 @@ Create these records in this order, in the **Forecast Variance** scope. Type eac
     ```
 
     The script does what the **Get Expense Event** action does in the Integration Hub lab: it skips an Event ID that already exists, copies the fields with the same name, removes the commas from `amount_usd` and sets **Owner** to the user the stream runs as.
-4.  **Kafka Streams** (`sys_kafka_stream`). Set **Name** `Expense Events Stream`, <mark style="color:green;">**a.)**</mark> **Topic Alias** `expense-events-alias`, **Consumer** `Expense Events Consumer`, <mark style="color:green;">**b.)**</mark> **Start consuming** `All the messages stored in the topic`, <mark style="color:green;">**c.)**</mark> **Run as** `System Administrator` and **Maximum concurrency** `1`. Save, then click the related link **Activate**. Activate does nothing until the topic alias is linked to the topic in the previous step.
+4.  **Kafka Streams** (`sys_kafka_stream`). Set **Name** `Expense Events Stream`, <mark style="color:green;">**a.)**</mark> **Topic Alias** `expense-events-alias`, **Consumer** `Expense Events Consumer`, <mark style="color:green;">**b.)**</mark> **Start consuming** `All the messages stored in the topic`, <mark style="color:green;">**c.)**</mark> **Run as** `System Administrator` and **Maximum concurrency** `1`. Save, then click the related link **Activate**.
 
-    <figure><img src="../assets/sc_clabkafka_sn_stream.png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../assets/sc_kafka_sn_stream.png" alt=""><figcaption></figcaption></figure>
 5.  The stream shows <mark style="color:green;">**a.)**</mark> **Active** ticked and a Kafka subscription in state **ACTIVE** with **Has Error** false.
 
-    <figure><img src="../assets/sc_clabkafka_sn_stream_active.png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../assets/sc_kafka_sn_stream_active.png" alt=""><figcaption></figcaption></figure>
 
 ### Run it
 
 #### Produce the expense event
 
-1. In ServiceNow, empty the **Expense Transaction Event** table the same way as in the [Integration Hub lab](../main-exercises/lab-exercise-integration-hub.md) (list `x_snc_forecast_v_0_expense_transaction_event.list`, select all, **Delete**). If you skip this, the event from the Integration Hub lab stays in the table and you will see two records in the Verify step.
+1. In ServiceNow, empty the **Expense Transaction Event** table the same way as in the [Integration Hub lab](../main-exercises/lab-exercise-integration-hub.md) (list `x_snc_forecast_v_0_expense_transaction_event.list`, select all, **Delete**).
 2.  In the Aiven console go to **Manage stream** > **Topics** > `expense-events` > **Messages** and click **Produce message**. If Aiven asks to enable **Apache Kafka REST**, click **Enable** and reload after a minute.
 3.  Keep **Format** `json` and click <mark style="color:green;">**a.)**</mark> **Next**.
 
@@ -252,13 +250,13 @@ This is a different expense from the Integration Hub one: event **EXP-2025-IT-00
 
 #### Verify
 
-1.  Open `x_snc_forecast_v_0_expense_transaction_event.list` within about a minute. The record <mark style="color:green;">**a.)**</mark> **EXP-2025-IT-003-1112-01** for cost center <mark style="color:green;">**b.)**</mark> **CC_IT_002** is there, with **Amount USD** 18,450 and you as **Owner**. If you did not empty the table, you also see the event from the Integration Hub lab.
+1.  Open `x_snc_forecast_v_0_expense_transaction_event.list` within about a minute. The record <mark style="color:green;">**a.)**</mark> **EXP-2025-IT-003-1112-01** for cost center <mark style="color:green;">**b.)**</mark> **CC_IT_002** is there, with **Amount USD** 18,450 and you as **Owner**.
 
-    <figure><img src="../assets/sc_clabkafka_sn_expense_event.png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../assets/sc_kafka_sn_expense_event.png" alt=""><figcaption></figcaption></figure>
 2. The new record triggers the agent. Follow **Walkthrough: Agent Runtime** from the [Integration Hub lab](../main-exercises/lab-exercise-integration-hub.md): the ServiceNow Otto badge appears and the agent runs Extract Cost Center, Search for Cost Center History, Search for Expense Transactions History and Budget Variance Analysis. The agent can take a few minutes to start.
 3.  Open **Finance Cases** and look for the case with the short description **CC_IT_002 is exceeding budget**. CC_IT_002 has no budget left, so any new expense puts it over budget.
 
-    <figure><img src="../assets/sc_clabkafka_sn_finance_case.png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="../assets/sc_kafka_sn_finance_case.png" alt=""><figcaption></figcaption></figure>
 
 ### Clean up
 

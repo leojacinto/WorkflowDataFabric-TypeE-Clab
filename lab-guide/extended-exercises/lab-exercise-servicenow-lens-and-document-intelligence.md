@@ -32,7 +32,7 @@ A more detailed version of this exercise with significantly more configuration s
 
 **Document Intelligence**
 
-<table><thead><tr><th width="83">Step</th><th width="106">Who</th><th>Description</th></tr></thead><tbody><tr><td><a href="lab-exercise-servicenow-lens-and-document-intelligence.md#walkthrough-document-intelligence-setup">2</a></td><td>Student</td><td><strong>Document Intelligence Setup:</strong> Navigate to AI Admin Hub > AI Skills. Activate the Extract information from documents skill. Review the Expense Transaction Event use case configuration and integrations.</td></tr><tr><td><a href="lab-exercise-servicenow-lens-and-document-intelligence.md#hands-on-document-intelligence-parameters">3</a></td><td>Student</td><td><strong>Document Intelligence Parameters:</strong> Set extraction thresholds to 0.01 in Global scope for lab purposes.</td></tr><tr><td><a href="lab-exercise-servicenow-lens-and-document-intelligence.md#hands-on-document-intelligence-runtime">4</a></td><td>Student</td><td><strong>Document Intelligence Runtime:</strong> Create a variance task record. Upload the Invoice_IT_Laptop_CC_IT_002.pdf document. Set state to Work in Progress and submit.</td></tr><tr><td><a href="lab-exercise-servicenow-lens-and-document-intelligence.md#walkthrough-forecast-variance-ai-agent">5</a></td><td>Student</td><td><strong>Watch the AI Agent React:</strong> Look for the Now Assist badge. Open Now Assist chat. Expand to Modal view. Review the cost center and vendor, the budget and vendor history, and the Finance Case link.</td></tr><tr><td><a href="lab-exercise-servicenow-lens-and-document-intelligence.md#completion-verify-finance-case">6</a></td><td>Student</td><td><strong>Verify the Finance Case:</strong> Navigate to Finance Operations Workspace. Find the case created by the agent.</td></tr><tr><td><a href="lab-exercise-servicenow-lens-and-document-intelligence.md#optional-completion-verify-document-output">7</a></td><td>Student</td><td><strong>[Optional] Verify Document Output:</strong> Navigate to AI Admin Hub > AI Skills. Review the extracted document information in the Test Outputs tab.</td></tr></tbody></table>
+<table><thead><tr><th width="83">Step</th><th width="106">Who</th><th>Description</th></tr></thead><tbody><tr><td><a href="lab-exercise-servicenow-lens-and-document-intelligence.md#walkthrough-document-intelligence-setup">2</a></td><td>Student</td><td><strong>Document Intelligence Setup:</strong> Navigate to AI Admin Hub > AI Skills. Activate the Extract information from documents skill. Review the Expense Transaction Event use case configuration and integrations.</td></tr><tr><td><a href="lab-exercise-servicenow-lens-and-document-intelligence.md#hands-on-document-intelligence-parameters">3</a></td><td>Student</td><td><strong>Document Intelligence Parameters:</strong> Set extraction thresholds to 0.01 in Global scope for lab purposes.</td></tr><tr><td><a href="lab-exercise-servicenow-lens-and-document-intelligence.md#hands-on-document-intelligence-runtime">4</a></td><td>Student</td><td><strong>Document Intelligence Runtime:</strong> Create a variance task record. Upload the Invoice_IT_Laptop_CC_IT_002.pdf document. Set state to Work in Progress and submit.</td></tr><tr><td><a href="lab-exercise-servicenow-lens-and-document-intelligence.md#walkthrough-forecast-variance-ai-agent">5</a></td><td>Student</td><td><strong>Watch the AI Agent React:</strong> Look for the ServiceNow Otto badge. Open ServiceNow Otto chat. Expand to Modal view. Review the cost center and vendor, the budget and vendor history, and the Finance Case link.</td></tr><tr><td><a href="lab-exercise-servicenow-lens-and-document-intelligence.md#completion-verify-finance-case">6</a></td><td>Student</td><td><strong>Verify the Finance Case:</strong> Navigate to Finance Operations Workspace. Find the case created by the agent.</td></tr><tr><td><a href="lab-exercise-servicenow-lens-and-document-intelligence.md#optional-completion-verify-document-output">7</a></td><td>Student</td><td><strong>[Optional] Verify Document Output:</strong> Navigate to AI Admin Hub > AI Skills. Review the extracted document information in the Test Outputs tab.</td></tr></tbody></table>
 
 **AI Lens**
 
@@ -100,7 +100,7 @@ graph TB
 
 > **Color Legend:** 🟡 Now Assist | 🟢 Platform | 🟣 Workflow Data Fabric | 🔵 External Systems | ⚪ User Interaction
 >
-> [📊 View High-Resolution Diagram](https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/dataflow_lens_document_intelligence.png)
+> [📊 View High-Resolution Diagram](../.gitbook/assets/dataflow_lens_document_intelligence.png)
 
 ### Document Intelligence
 
@@ -204,15 +204,15 @@ You can let Build Agent set the three properties for you, without switching scop
     ```
 2.  Click **Approve**. You should see all three properties at **0.01**.
 
-    <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_ldi_ba_props.png" alt="" width="420"><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/sc_ldi_ba_props.png" alt="" width="420"><figcaption></figcaption></figure>
 
 #### Hands-on: Activate the Document Intelligence flows
 
-The two Document Intelligence flows come with the Forecast Variance app but are not active yet. Activate them before the runtime exercise.
+The two Document Intelligence flows arrive inactive when you install the lab update set. Activate them before the runtime exercise.
 
-1.  Navigate to **All** > type **Workflow Studio** and open it.
-2.  Click **Flows** and search for **DocIntel**. Two flows are listed: **DocIntel Task Processing Flow - Expense Transaction Event - Process** and **DocIntel Extract Values Flow - Expense Transaction Event - Extract**.
-3.  Open each flow, click **Activate** and confirm. The **Active** column shows **true** for both when you are done.
+1. Navigate to **All** > type **Workflow Studio** and open it.
+2. Click **Flows** and search for **DocIntel**. Open **DocIntel Task Processing Flow - Expense Transaction Event - Process** and **DocIntel Extract Values Flow - Expense Transaction Event - Extract**.
+3. In each flow click **Activate** and confirm. The **Active** column shows **true** for both.
 
 #### Hands-on: Document Intelligence Runtime
 
@@ -260,7 +260,7 @@ You can let Build Agent create the task and attach the invoice for you.
     ```
 2.  Click **Approve**. You should see the new task in **Work in Progress** with the invoice attached. Document Intelligence then reads it and the agent takes over.
 
-    <figure><img src="https://raw.githubusercontent.com/leojacinto/WorkflowDataFabric-TypeE/main/lab-guide/assets/sc_ldi_ba_runtime.png" alt="" width="420"><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/sc_ldi_ba_runtime.png" alt="" width="420"><figcaption></figcaption></figure>
 
 #### Hands-on (Build Agent option, optional): Set the Owner on Expense Events
 
@@ -280,11 +280,11 @@ This step is optional. The agent's trigger runs as System Administrator, so a bl
 
 Look for the Now Assist badge. Open Now Assist chat. Expand to Modal view. Review the cost center and vendor, the budget and vendor history, and the Finance Case link.
 
-1. In the same browser window, you will notice that there is a new **Now Assist badge**. This is the AI agent at work in the back end. Changing the state of the task with the invoice started the Document Intelligence integration flows, which wrote the invoice to the **Expense Transaction Event** table, and the new record started the **Forecast Variance \<your initials>** agent you built in [Lab Exercise: Integration Hub](https://servicenow-lf.gitbook.io/the-workflow-data-fabric-loom/lab-exercise-integration-hub). Click on the **Otto/sparkle icon** with the updated badge count. <mark style="color:$warning;">**Note:**</mark> If the **Now Assist badge** does not appear, simply reload your page as it may run slow in demo or lab instances or click on the **Otto/sparkle icon** anyway and wait for a new **Active** chat to appear, indicated by a red dot beside it. Extraction and the agent can take a few minutes when the instance is busy. If nothing arrives after 10 minutes, start the agent by hand: **AI Agent Studio** > **Agentic Solutions** > **AI agents** tab > agent **Forecast Variance \<your initials>** > **Run test**, under **or write your own** type **Review expense event EXP-2025-IT-002-1010-01** > **Run single test**.
+1. In the same browser window, you will notice that there is a new **ServiceNow Otto badge**. This is the AI agent at work in the back end. Changing the state of the task with the invoice started the Document Intelligence integration flows, which wrote the invoice to the **Expense Transaction Event** table, and the new record started the **Forecast Variance \<your initials>** agent you built in [Lab Exercise: Integration Hub](https://servicenow-lf.gitbook.io/the-workflow-data-fabric-loom/lab-exercise-integration-hub). Click on the **Otto/sparkle icon** with the updated badge count. <mark style="color:$warning;">**Note:**</mark> If the **Now Assist badge** does not appear, simply reload your page as it may run slow in demo or lab instances or click on the **Otto/sparkle icon** anyway and wait for a new **Active** chat to appear, indicated by a red dot beside it. Extraction and the agent can take a few minutes when the instance is busy. If nothing arrives after 10 minutes, start the agent by hand: **AI Agent Studio** > **Agentic Solutions** > **AI agents** tab > agent **Forecast Variance \<your initials>** > **Run test**, under **or write your own** type **Review expense event EXP-2025-IT-002-1010-01** > **Run single test**.
 
 <figure><img src="../.gitbook/assets/sc_ihub_now_assist_badge_notification.png" alt=""><figcaption></figcaption></figure>
 
-2.  This will open the **Now Assist** chat. Click on the two-headed diagonal arrow to Enter **Modal**.
+2.  This will open the **ServiceNow Otto** chat. Click on the two-headed diagonal arrow to Enter **Modal**.
 
     <figure><img src="../.gitbook/assets/sc_ihub_now_assist_chat_expand.png" alt=""><figcaption></figcaption></figure>
 3. Here is an overview of the steps the agent ran for the invoice's event **EXP-2025-IT-002-1010-01**: the <mark style="color:green;">**a.)**</mark> map shows the agent and its tools, and the <mark style="color:green;">**b.)**</mark> trace log lists each step.
@@ -370,7 +370,7 @@ Download and install the Lens application for your device.
 1.  Navigate to **All** > <mark style="color:green;">**a.)**</mark> type **ServiceNow AI Lens** > <mark style="color:green;">**b.)**</mark> click on **ServiceNow AI Lens > Downloads and Preferences**.
 
     <figure><img src="../.gitbook/assets/sc_ldi_lens_downloads_nav.png" alt=""><figcaption></figcaption></figure>
-2.  Download and install the appropriate Lens installation package for your device. As there are three possible device types, installation steps are not shown in this guide. It is generally safe to follow the default prompts in the installation package. The page also offers a browser version of Lens that needs no installation; set **Default app on launch** to **Browser** if you prefer it. On lab.service-now.com builds **Browser (no installation required)** is already the default: skip the installation, then use **Create with Lens** to open the browser Lens page (**Upload** and **Capture screen**). On the 7021 test run the **Upload** dialog accepted the PDF but the **Analyze** run stayed at **Processing files...** with no result, so the AI Lens check could not be completed there.
+2.  Download and install the appropriate Lens installation package for your device. As there are three possible device types, installation steps are not shown in this guide. It is generally safe to follow the default prompts in the installation package. The page also offers a browser version of Lens that needs no installation; set **Default app on launch** to **Browser** if you prefer it.
 
     <figure><img src="../.gitbook/assets/sc_ldi_lens_download_packages.png" alt=""><figcaption></figcaption></figure>
 
